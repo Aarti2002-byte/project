@@ -33,43 +33,42 @@
 </div>
 
 <script>
-/* ===== AUTO LOAD SELECTED PET ===== */
-document.getElementById("petName").value =
-  localStorage.getItem("selectedPet") || "Unknown Pet";
+  // LOAD SELECTED PET CORRECTLY
+  const selectedPet = localStorage.getItem("selectedPet");
+  document.getElementById("petName").value =
+    selectedPet ? selectedPet : "Unknown Pet";
 
-/* ===== SUBMIT ADOPTION ===== */
-function submitAdoption() {
-  const petName = document.getElementById("petName").value;
-  const userName = document.getElementById("userName").value;
-  const email = document.getElementById("email").value;
-  const address = document.getElementById("address").value;
-  const reason = document.getElementById("reason").value;
+  function submitAdoption() {
+    const petName = document.getElementById("petName").value;
+    const userName = document.getElementById("userName").value;
+    const email = document.getElementById("email").value;
+    const address = document.getElementById("address").value;
+    const reason = document.getElementById("reason").value;
 
-  if (!userName || !email) {
-    alert("Please fill required fields");
-    return;
+    if (!userName || !email) {
+      alert("Please fill required fields");
+      return;
+    }
+
+    const request = {
+      petName,
+      userName,
+      email,
+      address,
+      reason,
+      status: "Pending"
+    };
+
+    let requests =
+      JSON.parse(localStorage.getItem("adoptionRequests")) || [];
+
+    requests.push(request);
+    localStorage.setItem("adoptionRequests", JSON.stringify(requests));
+
+    alert("✅ Adoption request submitted! Waiting for admin approval.");
+
+    window.location.href = "index.html";
   }
-
-  const request = {
-    petName: petName,
-    userName: userName,
-    email: email,
-    address: address,
-    reason: reason,
-    status: "Pending"
-  };
-
-  let requests =
-    JSON.parse(localStorage.getItem("adoptionRequests")) || [];
-
-  requests.push(request);
-  localStorage.setItem("adoptionRequests", JSON.stringify(requests));
-
-  alert("✅ Adoption request submitted! Waiting for admin approval.");
-
-  // optional redirect
-  window.location.href = "index.html";
-}
 </script>
 
 </body>

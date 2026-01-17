@@ -13,28 +13,41 @@ function registerUser() {
 
 /* ---------- USER LOGIN ---------- */
 function loginUser() {
-  const user = JSON.parse(localStorage.getItem("user"));
-  if (
-    user &&
-    lemail.value === user.email &&
-    lpassword.value === user.password
-  ) {
-    localStorage.setItem("login", "true");
-    location.href = "dashboard.html";
+  const email = document.getElementById("lemail").value.trim();
+  const password = document.getElementById("lpassword").value.trim();
+
+  // FIXED USER CREDENTIALS
+  const validEmail = "user@petcare.com";
+  const validPassword = "user123";
+
+  if (email === validEmail && password === validPassword) {
+    alert("Login successful!");
+    localStorage.setItem("loggedInUser", email);
+    window.location.href = "dashboard.html";
   } else {
-    alert("Invalid credentials");
+    alert("Invalid email or password!");
   }
 }
 
+
 /* ---------- ADMIN LOGIN ---------- */
 function adminLogin() {
-  if (adminid.value === "admin" && adminpass.value === "admin123") {
-    localStorage.setItem("admin", "true");
-    location.href = "admin.html";
+  const adminId = document.getElementById("adminid").value.trim();
+  const adminPass = document.getElementById("adminpass").value.trim();
+
+  // FIXED ADMIN CREDENTIALS
+  const validAdminId = "admin@petcare.com";
+  const validAdminPass = "admin123";
+
+  if (adminId === validAdminId && adminPass === validAdminPass) {
+    alert("Admin login successful!");
+    localStorage.setItem("adminLoggedIn", "true");
+    window.location.href = "admin-dashboard.html";
   } else {
-    alert("Invalid Admin Credentials");
+    alert("Invalid Admin ID or Password!");
   }
 }
+
 
 /* ---------- ADOPT PET ---------- */
 function adoptPet(pet) {
@@ -216,6 +229,9 @@ pets.forEach(pet => {
     </div>
   `;
 });
+
+
+
 
 
 

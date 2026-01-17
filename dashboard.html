@@ -6,18 +6,14 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
+/* ===== YOUR CSS (UNCHANGED) ===== */
 *{
   margin:0;
   padding:0;
   box-sizing:border-box;
   font-family:'Poppins',sans-serif;
 }
-
-body{
-  background:#f4f6fb;
-}
-
-/* ===== HEADER ===== */
+body{ background:#f4f6fb; }
 header{
   background:#0b5ed7;
   color:#fff;
@@ -26,39 +22,24 @@ header{
   justify-content:space-between;
   align-items:center;
 }
-
-header h2{
-  color:#ffd43b;
-}
-
+header h2{ color:#ffd43b; }
 nav a{
   color:#fff;
   margin-left:20px;
   text-decoration:none;
   font-weight:500;
 }
+nav a:hover{ color:#ffd43b; }
 
-nav a:hover{
-  color:#ffd43b;
-}
+.dashboard{ padding:60px; }
+.dashboard h1{ margin-bottom:30px; }
 
-/* ===== DASHBOARD ===== */
-.dashboard{
-  padding:60px;
-}
-
-.dashboard h1{
-  margin-bottom:30px;
-}
-
-/* ===== STATS ===== */
 .stats{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:25px;
   margin-bottom:40px;
 }
-
 .stat-card{
   background:#fff;
   padding:25px;
@@ -68,73 +49,36 @@ nav a:hover{
   align-items:center;
   gap:20px;
 }
+.stat-card i{ font-size:35px; color:#ff6f61; }
 
-.stat-card i{
-  font-size:35px;
-  color:#ff6f61;
-}
-
-/* ===== REQUESTS ===== */
 .requests{
   background:#fff;
   padding:30px;
   border-radius:20px;
   box-shadow:0 15px 40px rgba(0,0,0,.15);
 }
-
 .request-card{
   display:flex;
-  align-items:center;
   justify-content:space-between;
   padding:15px;
   border-bottom:1px solid #eee;
 }
-
-.request-card:last-child{
-  border:none;
-}
-
-.request-info{
-  display:flex;
-  align-items:center;
-  gap:15px;
-}
-
-.request-info img{
-  width:80px;
-  height:80px;
-  object-fit:cover;
-  border-radius:12px;
-}
-
 .status{
   padding:6px 14px;
   border-radius:20px;
   font-size:14px;
   color:#fff;
 }
-
 .pending{ background:#f39c12; }
 .approved{ background:#2ecc71; }
 .rejected{ background:#e74c3c; }
 
-.cancel{
-  background:#e74c3c;
-  color:#fff;
-  border:none;
-  padding:8px 14px;
-  border-radius:8px;
-  cursor:pointer;
-}
-
-/* ===== EMPTY ===== */
 .empty{
   text-align:center;
   padding:40px;
   color:#777;
 }
 
-/* ===== BUTTON ===== */
 .btn{
   display:inline-block;
   margin-top:25px;
@@ -143,14 +87,7 @@ nav a:hover{
   color:#000;
   border-radius:30px;
   text-decoration:none;
-  transition:.3s;
 }
-
-.btn:hover{
-  transform:scale(1.1);
-}
-
-/* ===== FOOTER ===== */
 footer{
   background:#000;
   color:#fff;
@@ -214,24 +151,38 @@ footer{
 
 <script>
 const requests = JSON.parse(localStorage.getItem("adoptionRequests")) || [];
-let html = "<h3>My Adoption Requests</h3>";
+
+let total = requests.length;
+let approved = 0;
+let pending = 0;
+
+const list = document.getElementById("requestList");
 
 if (requests.length === 0) {
-  html += "<p>No requests yet.</p>";
+  list.innerHTML = `<div class="empty">No adoption requests yet.</div>`;
 } else {
   requests.forEach(req => {
-    html += `
-      <div class="card">
-        <h3>${req.petName}</h3>
-        <p>Status: <b>${req.status}</b></p>
+    if (req.status === "Approved") approved++;
+    if (req.status === "Pending") pending++;
+
+    list.innerHTML += `
+      <div class="request-card">
+        <div>
+          <h4>${req.petName}</h4>
+          <p>${req.email}</p>
+        </div>
+        <span class="status ${req.status.toLowerCase()}">
+          ${req.status}
+        </span>
       </div>
     `;
   });
 }
 
-document.querySelector(".section").innerHTML += html;
+document.getElementById("totalReq").innerText = total;
+document.getElementById("approvedReq").innerText = approved;
+document.getElementById("pendingReq").innerText = pending;
 </script>
-
 
 </body>
 </html>

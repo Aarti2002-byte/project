@@ -4,9 +4,8 @@
 <meta charset="UTF-8">
 <title>Admin Dashboard | PetCare</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link rel="stylesheet" href="admin.css">
+
 <style>
-/* ===== RESET ===== */
 *{
   margin:0;
   padding:0;
@@ -33,7 +32,6 @@ body{background:#f4f6fb;}
   display:flex;justify-content:space-between;
   align-items:center;margin-bottom:30px;
 }
-.topbar h1{font-size:28px;}
 .topbar button{
   background:#ff3b2f;border:none;color:#fff;
   padding:10px 18px;border-radius:8px;cursor:pointer;
@@ -48,7 +46,6 @@ body{background:#f4f6fb;}
   display:flex;align-items:center;gap:20px;
 }
 .stat-card i{font-size:32px;color:#ff6f61;}
-.stat-card h3{font-size:24px;}
 .section{display:none;}
 .section.active{display:block;}
 .form-box{
@@ -87,7 +84,6 @@ table{
 }
 th,td{padding:15px;text-align:center;}
 th{background:#ff6f61;color:#fff;}
-tr:hover{background:#f9f9f9;}
 .approve{background:#00b894;border:none;padding:6px 12px;color:#fff;border-radius:6px;}
 .reject{background:#d63031;border:none;padding:6px 12px;color:#fff;border-radius:6px;}
 </style>
@@ -100,9 +96,15 @@ tr:hover{background:#f9f9f9;}
 <aside class="sidebar">
   <h2>🐾 Admin</h2>
   <ul>
-    <li class="active" onclick="show('dashboard',this)"><i class="fa fa-chart-line"></i> Dashboard</li>
-    <li onclick="show('pets',this)"><i class="fa fa-dog"></i> Manage Pets</li>
-    <li onclick="show('requests',this)"><i class="fa fa-heart"></i> Requests</li>
+    <li class="active" onclick="show('dashboard',this)">
+      <i class="fa fa-chart-line"></i> Dashboard
+    </li>
+    <li onclick="show('pets',this)">
+      <i class="fa fa-dog"></i> Manage Pets
+    </li>
+    <li onclick="show('requests',this)">
+      <i class="fa fa-heart"></i> Requests
+    </li>
   </ul>
 </aside>
 
@@ -164,15 +166,13 @@ function show(id,el){
   el.classList.add('active');
 }
 
-/* ===== DATA ===== */
 let pets = JSON.parse(localStorage.getItem("pets")) || [];
 let requests = JSON.parse(localStorage.getItem("adoptionRequests")) || [];
 
-/* ===== STATS ===== */
 document.getElementById("totalPets").innerText = pets.length;
 document.getElementById("totalRequests").innerText = requests.length;
 
-/* ===== ADD PET ===== */
+/* ADD PET */
 function addPet(){
   let name = petName.value;
   let file = petImg.files[0];
@@ -186,17 +186,17 @@ function addPet(){
   reader.readAsDataURL(file);
 }
 
-/* ===== PET LIST ===== */
+/* PET LIST */
 let petList = document.getElementById("petList");
 pets.forEach((p,i)=>{
   petList.innerHTML += `
-  <div class="pet-card">
-    <img src="${p.img}">
-    <div class="info">
-      <h4>${p.name}</h4>
-      <button onclick="removePet(${i})">Delete</button>
-    </div>
-  </div>`;
+    <div class="pet-card">
+      <img src="${p.img}">
+      <div class="info">
+        <h4>${p.name}</h4>
+        <button onclick="removePet(${i})">Delete</button>
+      </div>
+    </div>`;
 });
 function removePet(i){
   pets.splice(i,1);
@@ -204,7 +204,7 @@ function removePet(i){
   location.reload();
 }
 
-/* ===== REQUESTS (CONNECTED TO USER PANEL) ===== */
+/* REQUESTS */
 let table = document.getElementById("reqTable");
 requests.forEach((r,i)=>{
   table.innerHTML += `
@@ -218,13 +218,13 @@ requests.forEach((r,i)=>{
     </td>
   </tr>`;
 });
+
 function updateReq(i,status){
   requests[i].status = status;
   localStorage.setItem("adoptionRequests",JSON.stringify(requests));
   location.reload();
 }
 
-/* ===== LOGOUT ===== */
 function logout(){
   window.location.href="admin-login.html";
 }
